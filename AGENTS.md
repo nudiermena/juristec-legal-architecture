@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the public Juristec assistant on AI Gateway Responses with a server-side UI-message streaming adapter; this protects the workspace credential and supports live answers.
+- Store assistant threads only in browser storage and derive the active thread from its dedicated page URL; this preserves separate histories without user accounts.
+- Use the published service catalog as the assistant's factual source and never claim the existing contact form delivers requests; this prevents unverified offers and false handoffs.

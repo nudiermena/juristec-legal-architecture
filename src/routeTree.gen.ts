@@ -10,13 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AsistenteRouteImport } from './routes/asistente'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as AsistenteIndexRouteImport } from './routes/asistente.index'
+import { Route as AsistenteThreadIdRouteImport } from './routes/asistente.$threadId'
+import { Route as ApiPublicAsistenteRouteImport } from './routes/api/public/asistente'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AsistenteRoute = AsistenteRouteImport.update({
+  id: '/asistente',
+  path: '/asistente',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -34,39 +43,91 @@ const ServiciosRoute = ServiciosRouteImport.update({
   path: '/servicios',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AsistenteIndexRoute = AsistenteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AsistenteRoute,
+} as any)
+const AsistenteThreadIdRoute = AsistenteThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => AsistenteRoute,
+} as any)
+const ApiPublicAsistenteRoute = ApiPublicAsistenteRouteImport.update({
+  id: '/api/public/asistente',
+  path: '/api/public/asistente',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/asistente': typeof AsistenteRouteWithChildren
   '/contacto': typeof ContactoRoute
   '/nosotros': typeof NosotrosRoute
   '/servicios': typeof ServiciosRoute
+  '/asistente/$threadId': typeof AsistenteThreadIdRoute
+  '/asistente/': typeof AsistenteIndexRoute
+  '/api/public/asistente': typeof ApiPublicAsistenteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/nosotros': typeof NosotrosRoute
   '/servicios': typeof ServiciosRoute
+  '/asistente/$threadId': typeof AsistenteThreadIdRoute
+  '/asistente': typeof AsistenteIndexRoute
+  '/api/public/asistente': typeof ApiPublicAsistenteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/asistente': typeof AsistenteRouteWithChildren
   '/contacto': typeof ContactoRoute
   '/nosotros': typeof NosotrosRoute
   '/servicios': typeof ServiciosRoute
+  '/asistente/$threadId': typeof AsistenteThreadIdRoute
+  '/asistente/': typeof AsistenteIndexRoute
+  '/api/public/asistente': typeof ApiPublicAsistenteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contacto' | '/nosotros' | '/servicios'
+  fullPaths:
+    | '/'
+    | '/asistente'
+    | '/contacto'
+    | '/nosotros'
+    | '/servicios'
+    | '/asistente/$threadId'
+    | '/asistente/'
+    | '/api/public/asistente'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacto' | '/nosotros' | '/servicios'
-  id: '__root__' | '/' | '/contacto' | '/nosotros' | '/servicios'
+  to:
+    | '/'
+    | '/contacto'
+    | '/nosotros'
+    | '/servicios'
+    | '/asistente/$threadId'
+    | '/asistente'
+    | '/api/public/asistente'
+  id:
+    | '__root__'
+    | '/'
+    | '/asistente'
+    | '/contacto'
+    | '/nosotros'
+    | '/servicios'
+    | '/asistente/$threadId'
+    | '/asistente/'
+    | '/api/public/asistente'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AsistenteRoute: typeof AsistenteRouteWithChildren
   ContactoRoute: typeof ContactoRoute
   NosotrosRoute: typeof NosotrosRoute
   ServiciosRoute: typeof ServiciosRoute
+  ApiPublicAsistenteRoute: typeof ApiPublicAsistenteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -76,6 +137,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/asistente': {
+      id: '/asistente'
+      path: '/asistente'
+      fullPath: '/asistente'
+      preLoaderRoute: typeof AsistenteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -99,14 +167,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiciosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/asistente/': {
+      id: '/asistente/'
+      path: '/'
+      fullPath: '/asistente/'
+      preLoaderRoute: typeof AsistenteIndexRouteImport
+      parentRoute: typeof AsistenteRoute
+    }
+    '/asistente/$threadId': {
+      id: '/asistente/$threadId'
+      path: '/$threadId'
+      fullPath: '/asistente/$threadId'
+      preLoaderRoute: typeof AsistenteThreadIdRouteImport
+      parentRoute: typeof AsistenteRoute
+    }
+    '/api/public/asistente': {
+      id: '/api/public/asistente'
+      path: '/api/public/asistente'
+      fullPath: '/api/public/asistente'
+      preLoaderRoute: typeof ApiPublicAsistenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AsistenteRouteChildren {
+  AsistenteThreadIdRoute: typeof AsistenteThreadIdRoute
+  AsistenteIndexRoute: typeof AsistenteIndexRoute
+}
+
+const AsistenteRouteChildren: AsistenteRouteChildren = {
+  AsistenteThreadIdRoute: AsistenteThreadIdRoute,
+  AsistenteIndexRoute: AsistenteIndexRoute,
+}
+
+const AsistenteRouteWithChildren = AsistenteRoute._addFileChildren(
+  AsistenteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AsistenteRoute: AsistenteRouteWithChildren,
   ContactoRoute: ContactoRoute,
   NosotrosRoute: NosotrosRoute,
   ServiciosRoute: ServiciosRoute,
+  ApiPublicAsistenteRoute: ApiPublicAsistenteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

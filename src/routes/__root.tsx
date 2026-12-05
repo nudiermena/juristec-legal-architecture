@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { Button } from "@/components/ui/button";
+import { MessageSquare } from "lucide-react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -134,6 +136,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <Button asChild variant="gold" className="fixed right-4 bottom-4 z-40 gap-2 px-4" title="Consultar al asistente Juristec"><Link to="/asistente"><MessageSquare />Asistente Juristec</Link></Button>
       </div>
     </QueryClientProvider>
   );
