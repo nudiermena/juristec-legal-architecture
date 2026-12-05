@@ -15,7 +15,7 @@ export const Route = createFileRoute("/nosotros")({
 });
 
 const missionVision = [
-  ["Misión", "Que ninguna decisión inmobiliaria se tome a ciegas.", "Unimos el ojo del arquitecto y la letra del abogado en un mismo equipo: revisamos, avalúamos, tramitamos y defendemos cada propiedad para que sepa, antes de firmar o de construir, qué tiene, qué puede hacer con ella y qué riesgo asume."],
+  ["Misión", "Que ninguna decisión inmobiliaria se tome a ciegas.", "Unimos el ojo del arquitecto y la letra del abogado en un mismo equipo: acompañamos a particulares que compran o heredan una propiedad, a empresas y desarrolladores que construyen, y a inversionistas que necesitan un avalúo o un dictamen antes de arriesgar su capital."],
   ["Visión", "Que lo legal y lo técnico dejen de ir por separado.", "Consolidar una consultora inmobiliaria donde un solo interlocutor responde por el plano y por el contrato, y ser la primera llamada de quien compra, construye o invierte en una propiedad."],
 ];
 
