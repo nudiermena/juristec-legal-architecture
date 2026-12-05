@@ -15,8 +15,8 @@ export const Route = createFileRoute("/nosotros")({
 });
 
 const missionVision = [
-  ["Misión", "Un solo criterio para lo legal y lo técnico.", "Proteger y hacer crecer el patrimonio inmobiliario de nuestros clientes, resolviendo lo legal y lo técnico con un solo criterio: sin intermediarios, sin sorpresas y con cada decisión respaldada por escrito."],
-  ["Visión", "La referencia en consultoría inmobiliaria.", "Ser la firma de referencia en consultoría inmobiliaria integral, reconocida por el rigor de sus dictámenes, la solidez de sus proyectos y la confianza de quienes invierten con nosotros."],
+  ["Misión", "Que ninguna decisión inmobiliaria se tome a ciegas.", "Unimos el ojo del arquitecto y la letra del abogado en un mismo equipo: revisamos, avalúamos, tramitamos y defendemos cada propiedad para que sepa, antes de firmar o de construir, qué tiene, qué puede hacer con ella y qué riesgo asume."],
+  ["Visión", "Que lo legal y lo técnico dejen de ir por separado.", "Consolidar una consultora inmobiliaria donde un solo interlocutor responde por el plano y por el contrato, y ser la primera llamada de quien compra, construye o invierte en una propiedad."],
 ];
 
 const values = [
