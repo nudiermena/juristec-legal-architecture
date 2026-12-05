@@ -15,8 +15,8 @@ export const Route = createFileRoute("/nosotros")({
 });
 
 const missionVision = [
-  ["Misión", "Que ninguna decisión inmobiliaria se tome a ciegas.", "Unimos el ojo del arquitecto y la letra del abogado en un mismo equipo: acompañamos a particulares que compran o heredan una propiedad, a empresas y desarrolladores que construyen, y a inversionistas que necesitan un avalúo o un dictamen antes de arriesgar su capital."],
-  ["Visión", "Que lo legal y lo técnico dejen de ir por separado.", "Consolidar una consultora inmobiliaria donde un solo interlocutor responde por el plano y por el contrato, y ser la primera llamada de quien compra, construye o invierte en una propiedad."],
+  ["Misión", "Criterio técnico y jurídico al servicio de cada decisión inmobiliaria.", "Acompañar a particulares, empresas, desarrolladores e inversionistas con un servicio integral que une arquitectura y derecho en un solo equipo. Cada dictamen, plano o contrato se sustenta en el análisis riguroso de la norma y del proyecto, con el propósito de proteger el patrimonio de quien confía en Juristec."],
+  ["Visión", "Ser la referencia en consultoría inmobiliaria integral.", "Consolidarnos como la firma a la que acuden particulares, empresas, desarrolladores e inversionistas cuando una decisión exige criterio técnico y jurídico simultáneos. Aspiramos a que un solo interlocutor responda por el plano y por el contrato, bajo estándares de rigor, transparencia y calidad sostenidos en el tiempo."],
 ];
 
 const values = [
